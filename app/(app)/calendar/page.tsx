@@ -126,10 +126,9 @@ function MonthTile({ month, summary, workouts, index, data, targets, mode, isCur
     <motion.button type="button" onClick={onClick}
       initial={{ opacity: 0, y: 16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 24, delay: index * 0.03 }}
-      whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}
+      whileTap={{ scale: 0.98 }}
       className={`glass relative overflow-hidden rounded-3xl p-3.5 text-start ${isCurrent ? 'ring-1 ring-accent/60' : ''}`}
       aria-label={`${f.month(`${month}-01`)} · ${summary.status === 'none' ? t('calendar.noData') : t(summary.status === 'good' ? 'calendar.monthGood' : 'calendar.monthBad')}`}>
-      {color && <div className="pointer-events-none absolute -end-8 -top-8 size-24 rounded-full opacity-30" style={{ background: `radial-gradient(circle, ${color}, transparent 70%)` }} />}
       <div className="relative flex items-center justify-between gap-2">
         <span className="font-display text-lg font-semibold">{f.monthShort(`${month}-01`)}</span>
         <span className="size-3 rounded-full" style={{ background: color ?? 'rgb(var(--line) / 0.15)', boxShadow: color ? `0 0 12px ${color}` : undefined }} />

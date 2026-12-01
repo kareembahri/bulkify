@@ -220,9 +220,7 @@ export function Results({ result, goal }: { result: CalcResult | null; goal: Goa
     return (
       <Panel edge className="grid min-h-[16rem] place-items-center text-center">
         <div>
-          <motion.div animate={{ rotate: [0, 8, -8, 0], scale: [1, 1.06, 1] }} transition={{ duration: 3, repeat: Infinity }}>
-            <Zap className="mx-auto mb-3 size-8 text-accent" />
-          </motion.div>
+          <Zap className="mx-auto mb-3 size-8 text-accent" />
           <p className="font-display text-lg font-semibold">{t('calc.fillIn')}</p>
           <p className="mt-1 text-sm text-muted">{t('calc.fillInHint')}</p>
         </div>
@@ -326,7 +324,7 @@ function Choice({ on, onClick, icon: Icon, title, hint, badge, stacked }: {
       whileTap={{ scale: 0.96 }} transition={{ type: 'spring', stiffness: 500, damping: 30 }}
       className={`relative flex items-center gap-3 overflow-hidden rounded-2xl border px-3.5 py-3 text-start transition-colors
         ${stacked ? 'flex-col justify-center gap-1.5 py-4 text-center' : ''}
-        ${on ? 'border-accent/70 bg-accent/15 shadow-glow' : 'border-[rgb(var(--line)/0.12)] bg-[rgb(var(--line)/0.03)] hover:bg-[rgb(var(--line)/0.06)]'}`}>
+        ${on ? 'border-accent/70 bg-accent/10' : 'border-[rgb(var(--line)/0.12)] bg-[rgb(var(--line)/0.03)] hover:bg-[rgb(var(--line)/0.06)]'}`}>
       <span className={`grid size-9 shrink-0 place-items-center rounded-xl transition-colors ${on ? 'bg-accent text-on-accent' : 'bg-[rgb(var(--line)/0.06)] text-muted'}`}>
         <Icon className="size-[18px]" />
       </span>

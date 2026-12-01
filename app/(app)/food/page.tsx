@@ -110,10 +110,10 @@ function FoodScreen() {
               }>{t('food.needed')}</SectionTitle>
               <MacroBars totals={day} profile={profile} />
               {burned > 0 && (
-                <Link href={`/workout?date=${date}`} className="press mt-4 flex items-center gap-2 rounded-2xl bg-[#ff7a45]/10 px-3 py-2 text-sm ring-1 ring-[#ff7a45]/25">
-                  <Flame className="size-4 shrink-0 text-[#ff7a45]" />
+                <Link href={`/workout?date=${date}`} className="press mt-4 flex items-center gap-2 rounded-2xl bg-[rgb(var(--line)/0.04)] px-3 py-2 text-sm ring-1 ring-[rgb(var(--line)/0.08)]">
+                  <Flame className="size-4 shrink-0 text-muted" />
                   <span className="flex-1">{t('cardio.burnedToday')}</span>
-                  <span className="num font-semibold text-[#ff7a45]">{f.n0(burned)} {t('common.kcal')}</span>
+                  <span className="num font-semibold">{f.n0(burned)} {t('common.kcal')}</span>
                 </Link>
               )}
               <p className="mt-4 text-xs text-muted">{t('food.rule.all')}</p>

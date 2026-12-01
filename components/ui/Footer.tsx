@@ -24,11 +24,10 @@ export function Credit({ className = '' }: { className?: string }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t('footer.instagram')}
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.96 }}
+      whileTap={{ scale: 0.97 }}
       className={`group inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs text-muted transition-colors hover:text-ink ${className}`}
     >
-      <span className="grid size-6 place-items-center rounded-full border border-[rgb(var(--line)/0.12)] transition-all group-hover:border-accent/60 group-hover:text-accent group-hover:shadow-glow">
+      <span className="grid size-6 place-items-center rounded-full border border-[rgb(var(--line)/0.12)] transition-all group-hover:border-[rgb(var(--line)/0.3)] group-hover:text-ink">
         <InstagramIcon className="size-3.5" />
       </span>
       <span>{t('footer.madeBy')}</span>

@@ -18,22 +18,19 @@ export default {
       },
       borderRadius: { '4xl': '2rem' },
       boxShadow: {
-        glow: '0 0 0 1px rgb(var(--accent) / .35), 0 10px 40px -10px rgb(var(--accent) / .55)',
-        'glow-bad': '0 0 0 1px rgb(var(--bad) / .35), 0 10px 40px -12px rgb(var(--bad) / .6)',
-        lift: '0 24px 60px -24px rgb(0 0 0 / .45)',
+        // flat look: a thin outline instead of a glow
+        glow: '0 0 0 1px rgb(var(--accent) / .45)',
+        'glow-bad': '0 0 0 1px rgb(var(--bad) / .45)',
+        lift: '0 4px 16px -8px rgb(0 0 0 / .35)',
       },
       keyframes: {
         shimmer: { '100%': { transform: 'translateX(100%)' } },
-        prglow: {
-          '0%,100%': { boxShadow: '0 0 0 0 rgb(var(--accent) / 0)' },
-          '50%': { boxShadow: '0 0 24px 2px rgb(var(--accent) / .55)' },
-        },
-        breathe: { '0%,100%': { opacity: '.55', transform: 'scale(1)' }, '50%': { opacity: '1', transform: 'scale(1.06)' } },
       },
       animation: {
         shimmer: 'shimmer 1.6s infinite',
-        prglow: 'prglow 2.6s ease-in-out infinite',
-        breathe: 'breathe 4s ease-in-out infinite',
+        // glow pulse and breathing were removed for a calmer look
+        prglow: 'none',
+        breathe: 'none',
       },
     },
   },

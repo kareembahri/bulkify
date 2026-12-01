@@ -31,7 +31,7 @@ export function LanguageSwitch({ className = '' }: { className?: string }) {
 function HeaderIcon({ href, label, active, children }: { href: string; label: string; active: boolean; children: React.ReactNode }) {
   return (
     <Link href={href} aria-label={label} title={label} onClick={() => tick(5)} aria-current={active ? 'page' : undefined}
-      className={`press glass grid size-10 place-items-center rounded-full transition-colors ${active ? 'border-accent/60 text-accent shadow-glow' : 'hover:text-accent'}`}>
+      className={`press glass grid size-10 place-items-center rounded-full transition-colors ${active ? 'border-accent/60 text-accent' : 'hover:text-ink'}`}>
       {children}
     </Link>
   );
@@ -54,7 +54,7 @@ export function Header() {
         </div>
       </div>
       {/* scroll progress */}
-      <motion.div aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-accent via-cyan to-violet rtl:origin-right"
+      <motion.div aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent/70 rtl:origin-right"
         style={{ scaleX: progress }} />
     </header>
   );
@@ -66,16 +66,16 @@ export function BottomNav() {
   const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
   return (
     <nav aria-label="Main" className="safe-bottom fixed inset-x-0 bottom-0 z-50 px-3">
-      <div className="glass-strong mx-auto flex max-w-[520px] items-stretch justify-between rounded-[26px] p-1.5 shadow-lift">
+      <div className="glass-strong mx-auto flex max-w-[520px] items-stretch justify-between rounded-[26px] p-1.5">
         {NAV.map(({ href, key, icon: Icon }) => {
           const on = active(href);
           return (
             <Link key={href} href={href} onClick={() => tick(5)} aria-current={on ? 'page' : undefined}
               className={`press relative flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 rounded-[20px] text-[11px] font-medium transition-colors ${on ? 'text-on-accent' : 'text-muted hover:text-ink'}`}>
-              {on && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-[20px] bg-accent shadow-glow" transition={{ type: 'spring', stiffness: 480, damping: 36 }} />}
-              <motion.span className="relative" animate={{ y: on ? -1 : 0, scale: on ? 1.12 : 1, rotate: on ? [0, -8, 6, 0] : 0 }} transition={{ default: { type: 'spring', stiffness: 400, damping: 18 }, rotate: { duration: 0.5, ease: 'easeOut' } }}>
-                <Icon className="size-[22px]" strokeWidth={on ? 2.3 : 1.9} />
-              </motion.span>
+              {on && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-[20px] bg-accent" transition={{ type: 'spring', stiffness: 480, damping: 36 }} />}
+              <span className="relative">
+                <Icon className="size-[22px]" strokeWidth={on ? 2.2 : 1.9} />
+              </span>
               <span className="relative">{t(`nav.${key}`)}</span>
             </Link>
           );

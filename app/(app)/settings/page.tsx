@@ -77,7 +77,7 @@ export default function SettingsPage() {
               <Target4 label={t('macros.carbs')} value={profile.carbs_goal} unit={g} />
               <Target4 label={t('macros.fat')} value={profile.fat_goal} unit={g} />
             </div>
-            <Link href="/settings/goals" className="press flex items-center justify-between gap-3 rounded-2xl bg-accent px-4 py-3.5 font-semibold text-on-accent shadow-glow">
+            <Link href="/settings/goals" className="press flex items-center justify-between gap-3 rounded-2xl bg-accent px-4 py-3.5 font-semibold text-on-accent">
               <span>{t('settings.editBody')}</span><ChevronRight className="size-5 rtl:rotate-180" />
             </Link>
           </Panel>

@@ -54,7 +54,7 @@ export function CardioCard({ date }: { date: string }) {
   return (
     <Panel edge>
       <SectionTitle action={list.length ? (
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#ff7a45]/15 px-2.5 py-1 text-xs font-semibold text-[#ff7a45]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--line)/0.06)] px-2.5 py-1 text-xs font-semibold text-ink">
           <Flame className="size-3.5" /><RollingNumber value={total} format={f.n0} /> {t('common.kcal')}
         </span>
       ) : undefined}>
@@ -72,7 +72,7 @@ export function CardioCard({ date }: { date: string }) {
               return (
                 <motion.li key={e.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 40 }}
                   className="flex items-center gap-3 rounded-2xl bg-[rgb(var(--line)/0.04)] px-3 py-2.5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent"><Icon className="size-[18px]" /></span>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[rgb(var(--line)/0.06)] text-muted"><Icon className="size-[18px]" /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold">{t(`cardio.kind.${e.kind}`)}</span>
                     <span className="num block truncate text-xs text-muted">
@@ -170,7 +170,7 @@ function AddCardioSheet({ open, date, onClose }: { open: boolean; date: string; 
                       <motion.button key={k} type="button" role="radio" aria-checked={on} whileTap={{ scale: 0.96 }}
                         onClick={() => { tick(5); setKind(k); setShowErr(false); }}
                         className={`flex items-center gap-2.5 rounded-2xl border px-3 py-3 text-start text-sm font-medium transition-colors
-                          ${on ? 'border-accent/70 bg-accent/15 shadow-glow' : 'border-[rgb(var(--line)/0.12)] bg-[rgb(var(--line)/0.03)] hover:bg-[rgb(var(--line)/0.06)]'}`}>
+                          ${on ? 'border-accent/70 bg-accent/10' : 'border-[rgb(var(--line)/0.12)] bg-[rgb(var(--line)/0.03)] hover:bg-[rgb(var(--line)/0.06)]'}`}>
                         <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${on ? 'bg-accent text-on-accent' : 'bg-[rgb(var(--line)/0.06)] text-muted'}`}>
                           <Icon className="size-[18px]" />
                         </span>
@@ -202,9 +202,9 @@ function AddCardioSheet({ open, date, onClose }: { open: boolean; date: string; 
         {errText && <p className="text-sm text-bad">{errText}</p>}
 
         {/* result */}
-        <div className="rounded-2xl bg-[#ff7a45]/10 p-4 text-center ring-1 ring-[#ff7a45]/30">
-          <p className="label !text-[#ff7a45]">{t('cardio.burned')}</p>
-          <p className="font-display text-4xl font-semibold text-[#ff7a45]">
+        <div className="rounded-2xl bg-[rgb(var(--line)/0.04)] p-4 text-center ring-1 ring-[rgb(var(--line)/0.1)]">
+          <p className="label">{t('cardio.burned')}</p>
+          <p className="font-display text-4xl font-semibold">
             <RollingNumber value={kcal} format={f.n0} /> <span className="text-base">{t('common.kcal')}</span>
           </p>
           {p && <p className="num mt-1 text-xs text-muted">{t('cardio.pace', { pace: p })}</p>}

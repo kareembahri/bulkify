@@ -10,10 +10,11 @@ import { useFmt } from '@/lib/format';
 import { topLifts } from '@/lib/gym';
 import type { Workout } from '@/lib/types';
 
+// First place uses the accent colour, the next two a neutral medal. No gold gradients.
 const PODIUM = [
-  { ring: 'from-[#FFE17A] to-[#E0A100]', text: 'text-[#B98500] dark:text-[#FFD34D]', icon: Crown },
-  { ring: 'from-[#F1F4F8] to-[#9AA6B5]', text: 'text-[#6B7785]', icon: Medal },
-  { ring: 'from-[#F5B48A] to-[#B4612C]', text: 'text-[#A55A2A]', icon: Medal },
+  { text: 'text-accent', icon: Crown },
+  { text: 'text-muted', icon: Medal },
+  { text: 'text-muted', icon: Medal },
 ];
 
 /** Leaderboard of the 5 heaviest sets ever: weight × reps, exercise, date and which set it was. */
@@ -32,13 +33,11 @@ export function TopLifts({ workouts }: { workouts: Workout[] }) {
             const Icon = p?.icon;
             return (
               <motion.li key={`${l.date}-${l.exercise_id}-${l.set_number}`}
-                initial={{ opacity: 0, x: -24, scale: 0.97 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true }}
-                transition={{ type: 'spring', stiffness: 260, damping: 24, delay: i * 0.08 }}
-                whileHover={{ x: 4 }}
-                className={`relative flex items-center gap-2.5 overflow-hidden rounded-2xl border p-2.5 sm:gap-3 sm:p-3 ${i === 0 ? 'border-[#E0A100]/40 bg-[#FFD34D]/[0.07]' : 'border-[rgb(var(--line)/0.08)] bg-[rgb(var(--line)/0.03)]'}`}>
-                {i === 0 && <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-[#FFD34D]/10 to-transparent" />}
-                <div className={`relative grid size-9 shrink-0 sm:size-11 place-items-center rounded-full ${p ? `bg-gradient-to-br ${p.ring} p-[2px]` : ''}`}>
-                  <div className={`grid size-full place-items-center rounded-full ${p ? 'bg-surface' : 'bg-[rgb(var(--line)/0.06)]'}`}>
+                initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
+                transition={{ duration: 0.25, delay: i * 0.04 }}
+                className={`relative flex items-center gap-2.5 overflow-hidden rounded-2xl border p-2.5 sm:gap-3 sm:p-3 ${i === 0 ? 'border-accent/30 bg-accent/[0.05]' : 'border-[rgb(var(--line)/0.08)] bg-[rgb(var(--line)/0.03)]'}`}>
+                <div className="relative grid size-9 shrink-0 place-items-center rounded-full sm:size-11">
+                  <div className="grid size-full place-items-center rounded-full bg-[rgb(var(--line)/0.06)]">
                     {Icon ? <Icon className={`size-4 sm:size-5 ${p.text}`} /> : <span className="num text-sm font-bold text-muted">{i + 1}</span>}
                   </div>
                 </div>

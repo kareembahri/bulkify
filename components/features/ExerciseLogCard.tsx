@@ -109,7 +109,7 @@ export function ExerciseLogCard({ wex, name, exercise, history, first, last, onM
   };
 
   return (
-    <Panel className={`overflow-hidden ${isNewPR ? 'animate-prglow !border-accent/60' : ''}`}>
+    <Panel className={`overflow-hidden ${isNewPR ? '!border-accent/60' : ''}`}>
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1">
@@ -119,7 +119,7 @@ export function ExerciseLogCard({ wex, name, exercise, history, first, last, onM
           <div className="mt-1 flex flex-wrap items-center gap-2">
             {pr && pr.weight_kg > 0 ? (
               <motion.span key={`${pr.weight_kg}x${pr.reps}`} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold ${isNewPR ? 'bg-accent text-on-accent shadow-glow' : 'bg-accent/15 text-accent'}`}>
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold ${isNewPR ? 'bg-accent text-on-accent' : 'bg-accent/15 text-accent'}`}>
                 <Trophy className="size-3" />
                 <span className="num">{t('workout.prValue', { weight: f.kg(pr.weight_kg), reps: pr.reps })}</span>
               </motion.span>
@@ -127,7 +127,7 @@ export function ExerciseLogCard({ wex, name, exercise, history, first, last, onM
               <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(var(--line)/0.06)] px-2 py-0.5 text-[11px] text-muted"><Trophy className="size-3" />{t('workout.noPR')}</span>
             )}
             <AnimatePresence>{isNewPR && (
-              <motion.span initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} className="text-[11px] font-bold text-accent">
+              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[11px] font-bold text-accent">
                 {t('workout.newPR')}
               </motion.span>
             )}</AnimatePresence>

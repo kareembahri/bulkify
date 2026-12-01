@@ -56,7 +56,7 @@ export default function HomePage() {
       <motion.div variants={item}>
         <p className="text-sm text-muted">{f.dayLong(d)}</p>
         <h1 className="font-display text-3xl font-semibold tracking-tight">
-          {greet}{profile.display_name ? <>, <span className="shine">{profile.display_name}</span></> : ''}
+          {greet}{profile.display_name ? <>, <span>{profile.display_name}</span></> : ''}
         </h1>
       </motion.div>
 
@@ -65,8 +65,7 @@ export default function HomePage() {
         <motion.div variants={item}>
           {w.loading || program.loading ? <Skeleton className="h-44 rounded-3xl" /> : restDay ? (
             <Panel edge className="flex h-full min-h-44 items-center gap-4">
-              <motion.div animate={{ rotate: [0, -6, 6, 0] }} transition={{ duration: 6, repeat: Infinity }}
-                className="grid size-16 shrink-0 place-items-center rounded-2xl bg-cyan/15"><BedDouble className="size-8 text-cyan" /></motion.div>
+              <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[rgb(var(--line)/0.06)]"><BedDouble className="size-8 text-muted" /></div>
               <div>
                 <p className="label">{t('home.training')}</p>
                 <p className="font-display text-3xl font-semibold">{t('home.restDay')}</p>
@@ -126,7 +125,7 @@ export default function HomePage() {
       <motion.div variants={item}>
         <Panel className="grid grid-cols-2 divide-x divide-[rgb(var(--line)/0.08)] p-0 rtl:divide-x-reverse">
           <div className="flex items-center gap-3 p-4">
-            <Rocket className="size-5 shrink-0 text-cyan" />
+            <Rocket className="size-5 shrink-0 text-muted" />
             <div className="min-w-0">
               <p className="label">{t('home.usingSince')}</p>
               <p className="num truncate font-semibold">{f.dayMonthYear(appStart)}</p>

@@ -26,7 +26,7 @@ export function Mark({ className = 'size-8' }: { className?: string }) {
 export function Wordmark({ className = '' }: { className?: string }) {
   return (
     <span dir="ltr" className={`inline-flex items-center gap-2.5 ${className}`}>
-      <Mark className="size-8 drop-shadow-[0_0_14px_rgb(198_255_61/0.35)]" />
+      <Mark className="size-8" />
       <span className="font-display text-[1.35rem] font-semibold tracking-[-0.04em]">
         Bulk<span className="text-accent">ify</span>
       </span>

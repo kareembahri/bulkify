@@ -94,7 +94,7 @@ export default function FriendsPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         {/* your ID + add a friend */}
         <Reveal>
-          <Panel edge className={`h-full space-y-4 transition-shadow duration-500 ${highlight ? 'shadow-glow ring-2 ring-accent/60' : ''}`} ref={addBox}>
+          <Panel edge className={`h-full space-y-4 transition-shadow duration-500 ${highlight ? 'ring-2 ring-accent/60' : ''}`} ref={addBox}>
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="label">{t('friends.yourId')}</p>
@@ -203,7 +203,7 @@ function RequestRow({ r, incoming }: { r: FriendRequest; incoming?: boolean }) {
 function BoardItem({ r, rank, onOpen }: { r: BoardRow; rank: number; onOpen: () => void }) {
   const t = useTranslations();
   const f = useFmt();
-  const medal = rank === 1 ? 'text-[#f5c542]' : rank === 2 ? 'text-[#c0c7d0]' : rank === 3 ? 'text-[#d08a4f]' : '';
+  const medal = rank === 1 ? 'text-accent' : 'text-muted';
   return (
     <motion.li initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(rank, 8) * 0.04 }} className="list-none">
       <button type="button" onClick={() => { tick(5); onOpen(); }}
@@ -320,7 +320,7 @@ function FriendSheet({ row, onClose }: { row: BoardRow | null; onClose: () => vo
               <ol className="space-y-2">
                 {d.prs.map((p, i) => (
                   <li key={i} className="flex items-center gap-3 rounded-2xl bg-[rgb(var(--line)/0.04)] px-3 py-2.5">
-                    <Medal className={`size-5 shrink-0 ${i === 0 ? 'text-[#f5c542]' : i === 1 ? 'text-[#c0c7d0]' : 'text-[#d08a4f]'}`} />
+                    <Medal className={`size-5 shrink-0 ${i === 0 ? 'text-accent' : 'text-muted'}`} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold">{f.ar ? p.name_ar || p.name_en : p.name_en}</span>
                       <span className="block text-xs text-muted">{f.dayMonthYear(p.date)}</span>
