@@ -57,7 +57,6 @@ export function Calculator({ mode, onSaved }: { mode: 'setup' | 'settings'; onSa
   const [form, setForm] = useState<RawForm>(() => formFromProfile(profile));
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [showAll, setShowAll] = useState(false);
-  const [gymStart, setGymStart] = useState(profile.gym_start_date ?? '');
   const [busy, setBusy] = useState(false);
 
   const { input, errors } = useMemo(() => validate(form), [form]);
@@ -98,7 +97,7 @@ export function Calculator({ mode, onSaved }: { mode: 'setup' | 'settings'; onSa
     if (!input || !result) { tick(20); toast.show(t('calc.fixErrors'), { tone: 'error' }); return; }
     setBusy(true);
     try {
-      await updateProfile({ ...targetsPatch(input, result), gym_start_date: gymStart || null });
+      await updateProfile(targetsPatch(input, result));
       if (mode === 'setup' || +(profile.weight_kg ?? 0) !== input.weightKg) await logWeight(userId, today(), input.weightKg);
       invalidate('weights', 'home', 'cal', 'nut');
       toast.show(t('calc.saved'));
@@ -193,10 +192,6 @@ export function Calculator({ mode, onSaved }: { mode: 'setup' | 'settings'; onSa
               </motion.div>
             )}
           </AnimatePresence>
-          <div>
-            <label htmlFor="gymstart" className="mb-1.5 block text-sm font-medium">{t('calc.gymStart')} <span className="text-muted">({t('common.optional')})</span></label>
-            <input id="gymstart" type="date" className="field num" value={gymStart} max={today()} onChange={(e) => setGymStart(e.target.value)} />
-          </div>
         </Panel>
       </div>
 

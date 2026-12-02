@@ -1,8 +1,7 @@
 'use client';
 import { motion } from 'framer-motion';
-import { BedDouble, CalendarHeart, ChevronRight, Dumbbell, Rocket, Route, UtensilsCrossed } from 'lucide-react';
+import { BedDouble, ChevronRight, Dumbbell, Route, UtensilsCrossed } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Panel, TapPanel } from '@/components/ui/Panel';
@@ -14,7 +13,7 @@ import { useItemTitle } from '@/components/features/MealParts';
 import { useProfile } from '@/lib/auth';
 import { useExercises } from '@/lib/catalog';
 import { loadCardio, loadMeals, loadProgram, loadWorkout } from '@/lib/data';
-import { daysBetween, startOfWeek, toISO, today, weekdayIndex } from '@/lib/dates';
+import { startOfWeek, today, weekdayIndex } from '@/lib/dates';
 import { useFmt } from '@/lib/format';
 import { totals } from '@/lib/nutrition';
 import { useQuery } from '@/lib/query';
@@ -47,19 +46,8 @@ export default function HomePage() {
   const kcalColor = scoreColor(score(ratioOf(tot.kcal, profile.kcal_goal), mode));
   const protColor = scoreColor(score(ratioOf(tot.protein_g, profile.protein_goal), mode));
 
-  const hour = new Date().getHours();
-  const greet = hour < 12 ? t('home.morning') : hour < 18 ? t('home.afternoon') : t('home.evening');
-  const appStart = toISO(new Date(profile.created_at));
-
   return (
     <motion.div className="space-y-4" initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }}>
-      <motion.div variants={item}>
-        <p className="text-sm text-muted">{f.dayLong(d)}</p>
-        <h1 className="font-display text-3xl font-semibold tracking-tight">
-          {greet}{profile.display_name ? <>, <span>{profile.display_name}</span></> : ''}
-        </h1>
-      </motion.div>
-
       <div className="grid gap-4 md:grid-cols-2">
         {/* 1 · training today */}
         <motion.div variants={item}>
@@ -119,35 +107,6 @@ export default function HomePage() {
       {/* 3 · running outside: km today and this week */}
       <motion.div variants={item}>
         <RunsCard runs={runs.data} loading={runs.loading} today={d} />
-      </motion.div>
-
-      {/* 4 · since when */}
-      <motion.div variants={item}>
-        <Panel className="grid grid-cols-2 divide-x divide-[rgb(var(--line)/0.08)] p-0 rtl:divide-x-reverse">
-          <div className="flex items-center gap-3 p-4">
-            <Rocket className="size-5 shrink-0 text-muted" />
-            <div className="min-w-0">
-              <p className="label">{t('home.usingSince')}</p>
-              <p className="num truncate font-semibold">{f.dayMonthYear(appStart)}</p>
-              <p className="num text-xs text-muted">{t('home.daysAgo', { n: Math.max(daysBetween(appStart, d), 0) })}</p>
-            </div>
-          </div>
-          {profile.gym_start_date ? (
-            <div className="flex items-center gap-3 p-4">
-              <CalendarHeart className="size-5 shrink-0 text-accent" />
-              <div className="min-w-0">
-                <p className="label">{t('home.gymSince')}</p>
-                <p className="num truncate font-semibold">{f.dayMonthYear(profile.gym_start_date)}</p>
-                <p className="num text-xs text-muted">{t('home.daysAgo', { n: Math.max(daysBetween(profile.gym_start_date, d), 0) })}</p>
-              </div>
-            </div>
-          ) : (
-            <Link href="/settings" className="press flex items-center gap-3 p-4 hover:bg-[rgb(var(--line)/0.04)]">
-              <CalendarHeart className="size-5 shrink-0 text-muted" />
-              <div><p className="label">{t('home.gymSince')}</p><p className="text-sm text-accent">{t('home.setGymStart')}</p></div>
-            </Link>
-          )}
-        </Panel>
       </motion.div>
 
       {/* lists (read-only) */}

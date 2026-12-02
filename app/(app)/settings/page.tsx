@@ -15,7 +15,6 @@ import { useToast } from '@/components/ui/Toast';
 import { useAuth, useProfile } from '@/lib/auth';
 import { useExercises, useFoods } from '@/lib/catalog';
 import { loadWeights } from '@/lib/data';
-import { toISO, today } from '@/lib/dates';
 import { exportJSON, exportMealsCSV, exportWorkoutsCSV } from '@/lib/export';
 import { useFmt } from '@/lib/format';
 import { useQuery } from '@/lib/query';
@@ -43,9 +42,6 @@ export default function SettingsPage() {
     nameTimer.current = setTimeout(() => {
       updateProfile({ display_name: v.trim() }).catch(() => toast.show(t('common.saveFailed'), { tone: 'error' }));
     }, 700);
-  };
-  const onGymStart = (v: string) => {
-    updateProfile({ gym_start_date: v || null }).then(() => toast.show(t('common.saved'))).catch(() => toast.show(t('common.saveFailed'), { tone: 'error' }));
   };
   const run = async (key: string, fn: () => Promise<void>) => {
     setBusy(key);
@@ -105,13 +101,6 @@ export default function SettingsPage() {
         <Reveal delay={0.05}>
           <Panel className="h-full space-y-4">
             <SectionTitle><span className="inline-flex items-center gap-2"><Dumbbell className="size-3.5" />{t('settings.training')}</span></SectionTitle>
-            <div>
-              <label htmlFor="gym" className="mb-1.5 block text-sm font-medium">{t('settings.gymStart')}</label>
-              <input id="gym" type="date" className="field num" defaultValue={profile.gym_start_date ?? ''} max={today()}
-                onChange={(e) => onGymStart(e.target.value)} />
-              <p className="mt-1.5 text-xs text-muted">{t('settings.gymStartHint')}</p>
-            </div>
-            <p className="text-sm text-muted">{t('settings.appStart', { date: f.dayFull(toISO(new Date(profile.created_at))) })}</p>
             <Link href="/calendar" className="press flex items-center gap-3 rounded-2xl border border-[rgb(var(--line)/0.12)] px-4 py-3 hover:bg-[rgb(var(--line)/0.05)]">
               <CalendarDays className="size-5 text-accent" /><span className="flex-1 font-medium">{t('nav.calendar')}</span><ChevronRight className="size-4 text-muted rtl:rotate-180" />
             </Link>
