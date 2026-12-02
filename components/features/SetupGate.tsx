@@ -103,7 +103,7 @@ function CheckinScreen() {
       <motion.div initial={{ opacity: 0, scale: 0.94, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 22 }}
         className="w-full max-w-md">
         <Panel edge className="space-y-5 p-6 text-center">
-          <div className="mx-auto grid size-16 place-items-center rounded-full bg-accent/10"><Scale className="size-7 text-accent" /></div>
+          <div className="mx-auto grid size-16 place-items-center rounded-full bg-accent/10"><Scale className="size-8 text-accent" /></div>
           <div>
             <h1 className="font-display text-2xl font-semibold">{t('checkin.title')}</h1>
             <p className="mt-1 text-sm text-muted">{t('checkin.body')}</p>

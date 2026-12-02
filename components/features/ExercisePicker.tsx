@@ -1,12 +1,12 @@
 'use client';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Plus, Search, Sparkles } from 'lucide-react';
+import { Check, Plus, Search, SearchX, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/Field';
 import { Sheet } from '@/components/ui/Sheet';
-import { Skeleton } from '@/components/ui/States';
+import { EmptyState, Skeleton } from '@/components/ui/States';
 import { ExerciseGuideButton } from '@/components/features/ExerciseGuide';
 import { useToast } from '@/components/ui/Toast';
 import { useProfile } from '@/lib/auth';
@@ -120,7 +120,7 @@ export function ExercisePicker({ open, onClose, onPick, single, exclude = [], on
                 })}
               </ul>
               <div ref={sentinel} />
-              {!results.length && <p className="py-8 text-center text-sm text-muted">{t('picker.noResults')}</p>}
+              {!results.length && <EmptyState compact icon={SearchX} title={t('picker.noResults')} />}
               {!only && (
                 <Button className="mt-4 w-full" onClick={() => setCustom(true)}>
                   <Sparkles className="size-4 text-accent" /> {t('picker.custom')}

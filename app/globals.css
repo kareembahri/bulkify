@@ -23,7 +23,7 @@
   --glass: 255 255 255;
   --glass-a: 0;
   --glass-b: 0;
-  --line-a: 0.08;
+  --line-a: 0.06;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.25);
   /* background */
   --aurora-o: 0;
@@ -56,8 +56,8 @@
   --glass: 255 255 255;
   --glass-a: 0;
   --glass-b: 0;
-  --line-a: 0.09;
-  --shadow: 0 1px 2px rgb(16 24 40 / 0.06);
+  --line-a: 0.06;
+  --shadow: 0 1px 3px rgb(16 24 40 / 0.06), 0 1px 2px rgb(16 24 40 / 0.04);
   --aurora-o: 0;
   --grid: 17 22 29;
   --grid-a: 0;
@@ -101,7 +101,7 @@
   .glass-strong { @apply glass; }
   /* .hud-edge is kept as a no-op so existing markup stays valid (the glowing edge was removed). */
   .hud-edge {}
-  .num { font-family: var(--font-display), var(--font-arabic), system-ui; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .num { font-family: var(--font-sans), var(--font-arabic), system-ui; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .label { @apply text-[11px] uppercase tracking-[0.14em] text-muted font-medium; }
   [dir='rtl'] .label { letter-spacing: 0; text-transform: none; font-size: 12px; }
   .field {

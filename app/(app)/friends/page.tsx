@@ -19,7 +19,8 @@ import {
 import { tick } from '@/lib/haptics';
 import { inviteUrl, takePendingInvite } from '@/lib/invite';
 import { invalidate, useQuery } from '@/lib/query';
-import { ratioOf, score, scoreColor } from '@/lib/targets';
+import { ratioOf, score, scoreColor, statusOf } from '@/lib/targets';
+import { StatusTag } from '@/components/ui/StatusTag';
 
 const nameOf = (n: string, code: string, fallback: string) => n.trim() || `${fallback} #${code}`;
 
@@ -88,10 +89,10 @@ export default function FriendsPage() {
 
   const d = q.data;
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <h1 className="font-display text-3xl font-semibold tracking-tight">{t('friends.title')}</h1>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         {/* your ID + add a friend */}
         <Reveal>
           <Panel edge className={`h-full space-y-4 transition-shadow duration-500 ${highlight ? 'ring-2 ring-accent/60' : ''}`} ref={addBox}>
@@ -132,7 +133,7 @@ export default function FriendsPage() {
           <Panel className="h-full">
             <SectionTitle>{t('friends.requests')}</SectionTitle>
             {!d ? <Skeleton className="h-16" /> : d.incoming.length + d.outgoing.length === 0 ? (
-              <p className="text-sm text-muted">{t('friends.noRequests')}</p>
+              <EmptyState compact icon={UserPlus} title={t('friends.noRequests')} />
             ) : (
               <ul className="space-y-2">
                 {d.incoming.map((r) => <RequestRow key={r.id} r={r} incoming />)}
@@ -215,8 +216,8 @@ function BoardItem({ r, rank, onOpen }: { r: BoardRow; rank: number; onOpen: () 
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold">{nameOf(r.name, r.code, t('friends.friend'))}{r.me && <span className="ms-1.5 text-xs font-medium text-accent">({t('friends.you')})</span>}</span>
           <span className="flex flex-wrap gap-x-3 text-xs text-muted">
-            <span className="inline-flex items-center gap-1"><Dumbbell className="size-3" />{t('friends.trainingDays', { n: r.stats.training_days })}</span>
-            <span className="inline-flex items-center gap-1"><UtensilsCrossed className="size-3" />{t('friends.foodDays', { n: r.stats.food_days })}</span>
+            <span className="inline-flex items-center gap-1"><Dumbbell className="size-3.5" />{t('friends.trainingDays', { n: r.stats.training_days })}</span>
+            <span className="inline-flex items-center gap-1"><UtensilsCrossed className="size-3.5" />{t('friends.foodDays', { n: r.stats.food_days })}</span>
             <span>{t('friends.sets', { n: r.stats.sets })}</span>
           </span>
         </span>
@@ -272,7 +273,10 @@ function FriendSheet({ row, onClose }: { row: BoardRow | null; onClose: () => vo
                 const color = scoreColor(score(ratio, d.goal ?? 'maintain'));
                 return (
                   <div key={m.key} className="rounded-2xl bg-[rgb(var(--line)/0.04)] p-3">
-                    <p className="text-xs text-muted">{t(`macros.${m.key}`)}</p>
+                    <p className="flex items-center justify-between gap-1">
+                      <span className="label">{t(`macros.${m.key}`)}</span>
+                      <StatusTag status={statusOf(ratio, !!m.goal)} color={color} />
+                    </p>
                     <p className="num font-display text-2xl font-semibold" style={{ color: m.goal ? color : undefined }}>
                       {m.goal ? `${f.n0(ratio * 100)}%` : '—'}
                     </p>

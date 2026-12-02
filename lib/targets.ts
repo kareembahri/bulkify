@@ -14,6 +14,15 @@ export const GREEN_FROM = 0.9;
 export const GREEN_TO = 1.1;
 export const RED_AT = 1.35;
 
+export type Status = 'none' | 'under' | 'ok' | 'over';
+/** Status in words: under the minimum, inside the range, or over the maximum. */
+export function statusOf(ratio: number, hasGoal = true): Status {
+  if (!hasGoal || !Number.isFinite(ratio)) return 'none';
+  if (ratio < GREEN_FROM) return 'under';
+  if (ratio <= GREEN_TO) return 'ok';
+  return 'over';
+}
+
 /** Minimum and maximum around a daily target (the target is the middle). */
 export function rangeOf(target: number | null | undefined): { min: number; max: number } | null {
   if (!target || target <= 0) return null;

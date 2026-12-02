@@ -1,6 +1,6 @@
 'use client';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Bookmark, Info, Plus, Search, Trash2 } from 'lucide-react';
+import { ArrowLeft, Bookmark, Info, Plus, Search, SearchX, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
@@ -8,7 +8,7 @@ import { NumberField, TextField, parseNum } from '@/components/ui/Field';
 import { RollingNumber } from '@/components/ui/RollingNumber';
 import { Segmented } from '@/components/ui/Segmented';
 import { Sheet } from '@/components/ui/Sheet';
-import { Skeleton } from '@/components/ui/States';
+import { EmptyState, Skeleton } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
 import { useProfile } from '@/lib/auth';
 import { useFoods } from '@/lib/catalog';
@@ -56,7 +56,7 @@ export function AddFoodSheet({ open, onClose, mealName, onConfirm }: {
                     <span className="max-w-[9rem] truncate">{p.title}</span>
                     <span className="num text-muted">{f.n0(p.item.kcal)}</span>
                     <button aria-label={t('food.removeFromList')} onClick={() => setPending((x) => x.filter((y) => y.key !== p.key))}
-                      className="grid size-6 place-items-center rounded-full hover:bg-[rgb(var(--line)/0.1)]"><Trash2 className="size-3" /></button>
+                      className="grid size-6 place-items-center rounded-full hover:bg-[rgb(var(--line)/0.1)]"><Trash2 className="size-3.5" /></button>
                   </motion.li>
                 ))}
               </motion.ul>
@@ -110,7 +110,7 @@ function FoodSearch({ onPick }: { onPick: (f: Food) => void }) {
       {foods.loading ? (
         <div className="space-y-2">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-14" />)}</div>
       ) : groups.total === 0 ? (
-        <p className="py-10 text-center text-sm text-muted">{t('food.noResults')}</p>
+        <EmptyState compact icon={SearchX} title={t('food.noResults')} />
       ) : (
         <div className="space-y-4">
           {groups.groups.map(([cat, list]) => (

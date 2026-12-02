@@ -9,7 +9,7 @@ import { Panel, SectionTitle } from '@/components/ui/Panel';
 import { RollingNumber } from '@/components/ui/RollingNumber';
 import { Segmented } from '@/components/ui/Segmented';
 import { Sheet } from '@/components/ui/Sheet';
-import { Skeleton } from '@/components/ui/States';
+import { EmptyState, Skeleton } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
 import { useProfile } from '@/lib/auth';
 import {
@@ -62,7 +62,7 @@ export function CardioCard({ date }: { date: string }) {
       </SectionTitle>
 
       {q.loading ? <Skeleton className="h-14" /> : list.length === 0 ? (
-        <p className="mb-3 text-sm text-muted">{t('cardio.empty')}</p>
+        <EmptyState compact icon={HeartPulse} title={t('cardio.empty')} />
       ) : (
         <ul className="mb-3 space-y-2">
           <AnimatePresence initial={false}>
@@ -72,7 +72,7 @@ export function CardioCard({ date }: { date: string }) {
               return (
                 <motion.li key={e.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 40 }}
                   className="flex items-center gap-3 rounded-2xl bg-[rgb(var(--line)/0.04)] px-3 py-2.5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[rgb(var(--line)/0.06)] text-muted"><Icon className="size-[18px]" /></span>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[rgb(var(--line)/0.06)] text-muted"><Icon className="size-5" /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold">{t(`cardio.kind.${e.kind}`)}</span>
                     <span className="num block truncate text-xs text-muted">
@@ -172,7 +172,7 @@ function AddCardioSheet({ open, date, onClose }: { open: boolean; date: string; 
                         className={`flex items-center gap-2.5 rounded-2xl border px-3 py-3 text-start text-sm font-medium transition-colors
                           ${on ? 'border-accent/70 bg-accent/10' : 'border-[rgb(var(--line)/0.12)] bg-[rgb(var(--line)/0.03)] hover:bg-[rgb(var(--line)/0.06)]'}`}>
                         <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${on ? 'bg-accent text-on-accent' : 'bg-[rgb(var(--line)/0.06)] text-muted'}`}>
-                          <Icon className="size-[18px]" />
+                          <Icon className="size-5" />
                         </span>
                         <span className="min-w-0">
                           <span className="block truncate">{t(`cardio.kind.${k}`)}</span>

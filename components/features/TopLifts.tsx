@@ -35,7 +35,7 @@ export function TopLifts({ workouts }: { workouts: Workout[] }) {
               <motion.li key={`${l.date}-${l.exercise_id}-${l.set_number}`}
                 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
                 transition={{ duration: 0.25, delay: i * 0.04 }}
-                className={`relative flex items-center gap-2.5 overflow-hidden rounded-2xl border p-2.5 sm:gap-3 sm:p-3 ${i === 0 ? 'border-accent/30 bg-accent/[0.05]' : 'border-[rgb(var(--line)/0.08)] bg-[rgb(var(--line)/0.03)]'}`}>
+                className={`relative flex items-center gap-2.5 overflow-hidden rounded-2xl p-2.5 sm:gap-3 sm:p-3 ${i === 0 ? 'bg-accent/[0.07]' : 'bg-[rgb(var(--line)/0.03)]'}`}>
                 <div className="relative grid size-9 shrink-0 place-items-center rounded-full sm:size-11">
                   <div className="grid size-full place-items-center rounded-full bg-[rgb(var(--line)/0.06)]">
                     {Icon ? <Icon className={`size-4 sm:size-5 ${p.text}`} /> : <span className="num text-sm font-bold text-muted">{i + 1}</span>}

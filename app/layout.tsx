@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter_Tight, Readex_Pro, Space_Grotesk } from 'next/font/google';
+import { IBM_Plex_Sans_Arabic, Inter } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import { Aurora } from '@/components/ui/Aurora';
 import { Providers } from './providers';
 import './globals.css';
 
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
-const sans = Inter_Tight({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const arabic = Readex_Pro({ subsets: ['arabic', 'latin'], variable: '--font-arabic', display: 'swap' });
+// One font family for both languages: Inter for English and numbers, IBM Plex Sans
+// Arabic (designed to sit next to it) for Arabic. Headings use the same fonts, heavier.
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic', 'latin'], weight: ['400', '500', '600', '700'], variable: '--font-arabic', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: 'Bulkify', template: '%s · Bulkify' },
@@ -43,7 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang={locale}
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
       data-theme="dark"
-      className={`${display.variable} ${sans.variable} ${arabic.variable}`}
+      className={`${sans.variable} ${arabic.variable}`}
       suppressHydrationWarning
     >
       <head>

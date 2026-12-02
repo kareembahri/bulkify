@@ -24,7 +24,7 @@ function read(): ThemeColors {
   const lum = v('st-l') || '55%';
   const status = (score: number) => `hsl(${hueOf(score)}, ${sat}, ${lum})`;
   return {
-    ink: rgb('ink'), muted: rgb('muted'), mutedSoft: rgb('muted', 0.5), grid: rgb('line', 0.08), surface: rgb('surface'),
+    ink: rgb('ink'), muted: rgb('muted'), mutedSoft: rgb('muted', 0.5), grid: rgb('line', 0.05), surface: rgb('surface'),
     protein: v('m-protein') || '#1FA3D1', carbs: v('m-carbs') || '#74A80F', fat: v('m-fat') || '#9676FF',
     status, ok: (good) => status(good ? 1 : 0),
   };

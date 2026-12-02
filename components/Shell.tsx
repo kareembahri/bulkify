@@ -47,10 +47,10 @@ export function Header() {
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2">
         <Link href="/" aria-label="Bulkify" className="press shrink-0"><Wordmark /></Link>
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <HeaderIcon href="/calendar" label={t('nav.calendar')} active={path.startsWith('/calendar')}><CalendarDays className="size-[18px]" /></HeaderIcon>
-          <HeaderIcon href="/friends" label={t('nav.friends')} active={path.startsWith('/friends')}><Users className="size-[18px]" /></HeaderIcon>
+          <HeaderIcon href="/calendar" label={t('nav.calendar')} active={path.startsWith('/calendar')}><CalendarDays className="size-5" /></HeaderIcon>
+          <HeaderIcon href="/friends" label={t('nav.friends')} active={path.startsWith('/friends')}><Users className="size-5" /></HeaderIcon>
           <LanguageSwitch />
-          <HeaderIcon href="/settings" label={t('nav.settings')} active={path.startsWith('/settings')}><Settings className="size-[18px]" /></HeaderIcon>
+          <HeaderIcon href="/settings" label={t('nav.settings')} active={path.startsWith('/settings')}><Settings className="size-5" /></HeaderIcon>
         </div>
       </div>
       {/* scroll progress */}
@@ -74,7 +74,7 @@ export function BottomNav() {
               className={`press relative flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1 rounded-[20px] text-[11px] font-medium transition-colors ${on ? 'text-on-accent' : 'text-muted hover:text-ink'}`}>
               {on && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-[20px] bg-accent" transition={{ type: 'spring', stiffness: 480, damping: 36 }} />}
               <span className="relative">
-                <Icon className="size-[22px]" strokeWidth={on ? 2.2 : 1.9} />
+                <Icon className="size-6" strokeWidth={2} />
               </span>
               <span className="relative">{t(`nav.${key}`)}</span>
             </Link>

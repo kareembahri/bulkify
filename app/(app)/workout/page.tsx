@@ -163,7 +163,7 @@ function WorkoutScreen() {
   }, [key]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* title on the left, the (required) workout name on the right */}
       <div className="flex items-start justify-between gap-3">
         <h1 className="pt-2 font-display text-3xl font-semibold tracking-tight">{t('workout.title')}</h1>

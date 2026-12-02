@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { BedDouble, ChevronRight, Dumbbell, Route, UtensilsCrossed } from 'lucide-react';
+import { BedDouble, ChevronRight, UtensilsCrossed } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -8,7 +8,7 @@ import { Panel, TapPanel } from '@/components/ui/Panel';
 import { Ring } from '@/components/ui/Ring';
 import { RollingNumber } from '@/components/ui/RollingNumber';
 import { Sheet } from '@/components/ui/Sheet';
-import { Skeleton } from '@/components/ui/States';
+import { EmptyState, Skeleton } from '@/components/ui/States';
 import { useItemTitle } from '@/components/features/MealParts';
 import { useProfile } from '@/lib/auth';
 import { useExercises } from '@/lib/catalog';
@@ -18,7 +18,8 @@ import { useFmt } from '@/lib/format';
 import { totals } from '@/lib/nutrition';
 import { useQuery } from '@/lib/query';
 import type { CardioEntry } from '@/lib/types';
-import { rangeOf, ratioOf, score, scoreColor, type Mode } from '@/lib/targets';
+import { rangeOf, ratioOf, score, scoreColor, statusOf, type Mode } from '@/lib/targets';
+import { StatusTag } from '@/components/ui/StatusTag';
 import { ExerciseGuideButton } from '@/components/features/ExerciseGuide';
 
 const item = { hidden: { opacity: 0, y: 22, scale: 0.98 }, show: { opacity: 1, y: 0, scale: 1 } };
@@ -47,8 +48,8 @@ export default function HomePage() {
   const protColor = scoreColor(score(ratioOf(tot.protein_g, profile.protein_goal), mode));
 
   return (
-    <motion.div className="space-y-4" initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }}>
-      <div className="grid gap-4 md:grid-cols-2">
+    <motion.div className="space-y-5" initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }}>
+      <div className="grid gap-5 md:grid-cols-2">
         {/* 1 · training today */}
         <motion.div variants={item}>
           {w.loading || program.loading ? <Skeleton className="h-44 rounded-3xl" /> : restDay ? (
@@ -68,13 +69,12 @@ export default function HomePage() {
                 <ChevronRight className="size-4 text-muted rtl:rotate-180" />
               </div>
               <div className="mt-3 flex items-end gap-4">
-                <RollingNumber value={count} className="font-display text-7xl font-semibold leading-none text-accent drop-shadow-[0_0_24px_rgb(var(--accent)/0.45)]" />
+                <RollingNumber value={count} className="font-display text-7xl font-semibold leading-none text-ink" />
                 <div className="pb-1.5">
                   <p className="font-semibold">{t('home.exercisesWord', { n: count })}</p>
                   <p className="text-sm text-muted">{count ? (w.data?.day_name || t('home.untitled')) : t('home.tapToStart')}</p>
                 </div>
               </div>
-              <Dumbbell className="pointer-events-none absolute -bottom-4 end-3 size-28 -rotate-12 text-accent/[0.07]" aria-hidden />
             </TapPanel>
           )}
         </motion.div>
@@ -91,11 +91,13 @@ export default function HomePage() {
                 <div className="flex flex-col items-center">
                   <Ring label={t('home.calories')} value={tot.kcal} goal={profile.kcal_goal} color={kcalColor} format={f.n0} size={148} stroke={12}
                     sub={<span className="num">/ {f.n0(profile.kcal_goal)}</span>} />
+                  <StatusTag className="mt-1.5" status={statusOf(ratioOf(tot.kcal, profile.kcal_goal), !!profile.kcal_goal)} color={kcalColor} />
                   <RangeLine range={rangeOf(profile.kcal_goal)} fmt={f.n0} />
                 </div>
                 <div className="flex flex-col items-center">
                   <Ring label={t('home.protein')} value={tot.protein_g} goal={profile.protein_goal} color={protColor} format={f.n0} size={148} stroke={12}
                     sub={<span className="num">/ {f.g(profile.protein_goal)}</span>} />
+                  <StatusTag className="mt-1.5" status={statusOf(ratioOf(tot.protein_g, profile.protein_goal), !!profile.protein_goal)} color={protColor} />
                   <RangeLine range={rangeOf(profile.protein_goal)} fmt={f.g} />
                 </div>
               </div>
@@ -126,10 +128,7 @@ export default function HomePage() {
       <Sheet open={sheet === 'meals'} onClose={() => setSheet(null)} title={t('home.mealsTitle')}>
         <div className="space-y-3 pb-6">
           {!meals.data?.length ? (
-            <div className="py-8 text-center">
-              <UtensilsCrossed className="mx-auto mb-2 size-7 text-muted" />
-              <p className="text-sm text-muted">{t('home.noMeals')}</p>
-            </div>
+            <EmptyState compact icon={UtensilsCrossed} title={t('home.noMeals')} />
           ) : meals.data.map((m, i) => {
             const mt = totals(m.items);
             return (
@@ -196,7 +195,6 @@ function RunsCard({ runs, loading, today: d }: { runs: CardioEntry[] | undefined
         </div>
       </div>
       {list.length === 0 && <p className="mt-2 text-xs text-muted">{t('home.noRuns')}</p>}
-      <Route className="pointer-events-none absolute -bottom-3 end-3 size-20 -rotate-12 text-accent/[0.07]" aria-hidden />
     </TapPanel>
   );
 }

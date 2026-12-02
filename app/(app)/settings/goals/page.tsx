@@ -10,7 +10,7 @@ export default function GoalsPage() {
   const t = useTranslations();
   const router = useRouter();
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
         <Link href="/settings" className="press inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
           <ArrowLeft className="size-4 rtl:rotate-180" />{t('settings.title')}

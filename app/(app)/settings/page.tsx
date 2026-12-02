@@ -52,9 +52,9 @@ export default function SettingsPage() {
   const g = f.ar ? ' غ' : ' g';
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <h1 className="font-display text-3xl font-semibold tracking-tight">{t('settings.title')}</h1>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         {/* body & goals */}
         <Reveal className="lg:col-span-2">
           <Panel edge className="space-y-4">

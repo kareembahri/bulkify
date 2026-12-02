@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { useFmt } from '@/lib/format';
 import type { Totals } from '@/lib/nutrition';
-import { GREEN_FROM, GREEN_TO, rangeOf, ratioOf, score, scoreColor, type Mode } from '@/lib/targets';
+import { StatusTag } from '@/components/ui/StatusTag';
+import { GREEN_FROM, GREEN_TO, rangeOf, ratioOf, score, scoreColor, statusOf, type Mode } from '@/lib/targets';
 import type { Profile } from '@/lib/types';
 
 type Key = 'kcal' | 'protein' | 'carbs' | 'fat';
@@ -27,7 +28,7 @@ export function MacroBars({ totals, profile, compact }: { totals: Totals; profil
   ];
 
   return (
-    <div className={compact ? 'space-y-2.5' : 'space-y-4'}>
+    <div className={compact ? 'space-y-4' : 'space-y-6'}>
       {rows.map((r, i) => {
         const ratio = ratioOf(r.value, r.goal);
         const s = score(ratio, mode);
@@ -43,25 +44,23 @@ export function MacroBars({ totals, profile, compact }: { totals: Totals; profil
         const state = s >= 1 ? 'ok' : ratio > 1 ? 'over' : 'under';
         return (
           <div key={r.key}>
-            <div className="mb-1.5 flex items-baseline justify-between gap-2 text-sm">
-              <span className="flex items-center gap-2 font-medium">
-                <span className="size-2 rounded-full transition-colors duration-700" style={{ background: color, boxShadow: `0 0 10px ${color}` }} aria-hidden />
-                {t(`macros.${r.key}`)}
-              </span>
-              <span className="num text-muted">
-                <span className="font-semibold text-ink">{f.n0(r.value)}</span>
-                {r.goal ? <> / {f.n0(r.goal)}</> : null}{r.unit}
-                {r.goal ? <span className="ms-2 text-xs font-semibold transition-colors duration-700" style={{ color }}>{f.n0(ratio * 100)}%</span> : null}
-              </span>
+            {/* small label + status in words */}
+            <div className="flex items-center justify-between gap-2">
+              <span className="label">{t(`macros.${r.key}`)}</span>
+              <StatusTag status={statusOf(ratio, !!r.goal)} color={color} />
             </div>
-            <div className={`relative overflow-hidden rounded-full bg-[rgb(var(--line)/0.08)] ${compact ? 'h-2' : 'h-3'}`}
+            {/* the key number, big */}
+            <p className="num mb-2 mt-0.5 flex items-baseline gap-1.5">
+              <span className={`font-semibold leading-none text-ink ${compact ? 'text-xl' : 'text-[1.75rem]'}`}>{f.n0(r.value)}</span>
+              <span className="text-sm text-muted">{r.goal ? <>/ {f.n0(r.goal)}</> : null}{r.unit}</span>
+              {r.goal ? <span className="ms-auto text-sm font-semibold text-muted">{f.n0(ratio * 100)}%</span> : null}
+            </p>
+            <div className={`relative overflow-hidden rounded-full bg-[rgb(var(--line)/0.08)] ${compact ? 'h-1.5' : 'h-2'}`}
               role="meter" aria-valuemin={0} aria-valuenow={Math.round(ratio * 100)} aria-label={`${t(`macros.${r.key}`)} · ${t(`food.state.${state}`)}`}>
               <motion.div className="absolute inset-y-0 start-0 overflow-hidden rounded-full" style={{ background: color, transition: 'background-color .7s' }}
-                initial={{ width: 0 }} animate={{ width: `${w}%` }} transition={{ type: 'spring', stiffness: 70, damping: 18, delay: i * 0.06 }}>
-                <span className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-              </motion.div>
-              {r.goal ? <div className="absolute inset-y-0 bg-good/20" style={{ insetInlineStart: `${zoneFrom}%`, width: `${zoneTo - zoneFrom}%` }} aria-hidden /> : null}
-              <div className="absolute inset-y-0 w-0.5 bg-ink/60" style={{ insetInlineStart: `${tickAt}%` }} aria-hidden />
+                initial={{ width: 0 }} animate={{ width: `${w}%` }} transition={{ type: 'spring', stiffness: 70, damping: 18, delay: i * 0.06 }} />
+              {r.goal ? <div className="absolute inset-y-0 bg-good/15" style={{ insetInlineStart: `${zoneFrom}%`, width: `${zoneTo - zoneFrom}%` }} aria-hidden /> : null}
+              <div className="absolute inset-y-0 w-0.5 bg-ink/40" style={{ insetInlineStart: `${tickAt}%` }} aria-hidden />
             </div>
             {range && (
               <p className="num mt-1 flex justify-between text-[11px] text-muted">

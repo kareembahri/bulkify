@@ -13,7 +13,7 @@ export default {
         bad: v('bad'), good: v('good'), warn: v('warn'),
       },
       fontFamily: {
-        display: ['var(--font-display)', 'var(--font-arabic)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-sans)', 'var(--font-arabic)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'var(--font-arabic)', 'system-ui', 'sans-serif'],
       },
       borderRadius: { '4xl': '2rem' },

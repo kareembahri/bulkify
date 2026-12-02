@@ -63,7 +63,7 @@ export default function CalendarPage() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {month && (
@@ -87,7 +87,7 @@ export default function CalendarPage() {
       <div className="flex flex-wrap gap-x-4 gap-y-1 px-1 text-xs text-muted">
         <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full" style={{ background: okColor(true) }} />{month ? t('calendar.dayGood') : t('calendar.monthGood')}</span>
         <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full" style={{ background: okColor(false) }} />{month ? t('calendar.dayBad') : t('calendar.monthBad')}</span>
-        <span className="flex items-center gap-1.5"><Dumbbell className="size-3 text-accent" />{t('calendar.legendTrained')}</span>
+        <span className="flex items-center gap-1.5"><Dumbbell className="size-3.5 text-accent" />{t('calendar.legendTrained')}</span>
       </div>
 
       {q.error ? <ErrorState onRetry={q.refresh} /> : q.loading ? (
@@ -143,7 +143,7 @@ function MonthTile({ month, summary, workouts, index, data, targets, mode, isCur
       </div>
       <p className="num relative mt-2 text-[11px] text-muted">
         {summary.counted ? t('calendar.daysOnTarget', { n: summary.onTarget, total: summary.counted }) : t('calendar.noData')}
-        {workouts > 0 && <> · <Dumbbell className="inline size-3 text-accent" /> {workouts}</>}
+        {workouts > 0 && <> · <Dumbbell className="inline size-3.5 text-accent" /> {workouts}</>}
       </p>
     </motion.button>
   );

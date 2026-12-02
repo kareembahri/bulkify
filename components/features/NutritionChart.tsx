@@ -96,10 +96,10 @@ export function NutritionChart() {
                 <CartesianGrid vertical={false} stroke={c.grid} />
                 <XAxis dataKey="label" tick={{ fill: c.ink, fontSize: 12 }} axisLine={false} tickLine={false} reversed={f.ar} />
                 <YAxis domain={[0, yMax]} tick={{ fill: c.muted, fontSize: 11 }} axisLine={false} tickLine={false} unit="%" orientation={f.ar ? 'right' : 'left'} />
-                <ReferenceLine y={100} stroke={c.muted} strokeDasharray="4 4" label={{ value: '100%', fill: c.muted, fontSize: 10, position: 'insideTopRight' }} />
-                <Bar dataKey="pct" radius={[6, 6, 0, 0]} maxBarSize={44} animationDuration={900}>
+                <ReferenceLine y={100} stroke={c.muted} strokeOpacity={0.6} strokeWidth={1} strokeDasharray="3 4" label={{ value: '100%', fill: c.muted, fontSize: 10, position: 'insideTopRight' }} />
+                <Bar dataKey="pct" radius={[4, 4, 0, 0]} maxBarSize={26} animationDuration={900}>
                   {data.map((d) => <Cell key={d.key} fill={c.ok(d.ok)} />)}
-                  <LabelList dataKey="pct" position="top" formatter={(v: unknown) => `${v}%`} style={{ fill: c.ink, fontSize: 12, fontWeight: 600 }} />
+                  <LabelList dataKey="pct" position="top" formatter={(v: unknown) => `${v}%`} style={{ fill: c.muted, fontSize: 11, fontWeight: 600 }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -107,11 +107,15 @@ export function NutritionChart() {
           <ul className="mt-2 grid grid-cols-2 gap-1.5 sm:gap-2">
             {data.map((d, i) => (
               <motion.li key={d.key} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-                className="rounded-xl p-2 sm:rounded-2xl sm:p-3" style={{ background: `color-mix(in srgb, ${c.ok(d.ok)} 12%, transparent)` }}>
-                <p className="flex items-center justify-between text-xs font-semibold" style={{ color: c.ok(d.ok) }}>
-                  {d.label}{d.ok ? <Check className="size-4" aria-label={t('progress.onTarget')} /> : <X className="size-4" aria-label={t('progress.offTarget')} />}
+                className="rounded-xl bg-[rgb(var(--line)/0.04)] p-2.5 sm:rounded-2xl sm:p-3">
+                <p className="flex items-center justify-between gap-2">
+                  <span className="label">{d.label}</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold" style={{ color: c.ok(d.ok) }}>
+                    {d.ok ? <Check className="size-3.5" aria-hidden /> : <X className="size-3.5" aria-hidden />}
+                    {d.ok ? t('progress.onTarget') : t('progress.offTarget')}
+                  </span>
                 </p>
-                <p className="num mt-0.5 text-xs sm:text-sm"><span className="font-semibold">{f.n0(d.consumed)}</span><span className="text-muted"> / {f.n0(d.needed)}{unit(d.key)}</span></p>
+                <p className="num mt-1"><span className="text-lg font-semibold leading-none">{f.n0(d.consumed)}</span><span className="text-xs text-muted"> / {f.n0(d.needed)}{unit(d.key)}</span></p>
               </motion.li>
             ))}
           </ul>

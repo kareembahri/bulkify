@@ -321,7 +321,7 @@ function Choice({ on, onClick, icon: Icon, title, hint, badge, stacked }: {
         ${stacked ? 'flex-col justify-center gap-1.5 py-4 text-center' : ''}
         ${on ? 'border-accent/70 bg-accent/10' : 'border-[rgb(var(--line)/0.12)] bg-[rgb(var(--line)/0.03)] hover:bg-[rgb(var(--line)/0.06)]'}`}>
       <span className={`grid size-9 shrink-0 place-items-center rounded-xl transition-colors ${on ? 'bg-accent text-on-accent' : 'bg-[rgb(var(--line)/0.06)] text-muted'}`}>
-        <Icon className="size-[18px]" />
+        <Icon className="size-5" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold">{title}</span>

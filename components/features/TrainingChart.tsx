@@ -60,17 +60,17 @@ export function TrainingChart({ workouts }: { workouts: Workout[] }) {
       ) : (
         <>
           <div className="mb-3 flex flex-wrap gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold" style={{ background: `color-mix(in srgb, ${okColor(true)} 16%, transparent)`, color: okColor(true) }}>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgb(var(--line)/0.05)] px-2.5 py-1 font-semibold" style={{ color: okColor(true) }}>
               <ArrowUpRight className="size-3.5" />{t('progress.better', { n: better })}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold" style={{ background: `color-mix(in srgb, ${okColor(false)} 16%, transparent)`, color: okColor(false) }}>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgb(var(--line)/0.05)] px-2.5 py-1 font-semibold" style={{ color: okColor(false) }}>
               <ArrowDownRight className="size-3.5" />{t('progress.worse', { n: worse })}
             </span>
           </div>
           {/* legend: two series */}
           <div className="mb-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-sm" style={{ background: NEUTRAL }} />{t('progress.weekBefore')}</span>
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-sm" style={{ background: `linear-gradient(90deg, ${okColor(true)} 50%, ${okColor(false)} 50%)` }} />{t('progress.chosenWeek')}</span>
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-sm" style={{ background: okColor(true) }} />{t('progress.chosenWeek')}</span>
           </div>
           <div style={{ height: Math.min(Math.max(rows.length * 34 + 30, 120), 340) }} dir="ltr">
             <ResponsiveContainer width="100%" height="100%">
@@ -80,8 +80,8 @@ export function TrainingChart({ workouts }: { workouts: Workout[] }) {
                 <YAxis type="category" dataKey="name" width={88} tick={{ fill: c.ink, fontSize: 10 }} axisLine={false} tickLine={false}
                   orientation={f.ar ? 'right' : 'left'} tickFormatter={(v: string) => (v.length > 13 ? v.slice(0, 12) + '…' : v)} />
                 <Tooltip cursor={{ fill: c.grid }} content={<TrainTip c={c} />} />
-                <Bar dataKey="prevKg" name={t('progress.weekBefore')} fill={NEUTRAL} radius={[0, 4, 4, 0]} maxBarSize={10} animationDuration={700} />
-                <Bar dataKey="curKg" name={t('progress.chosenWeek')} radius={[0, 4, 4, 0]} maxBarSize={10} animationDuration={900}>
+                <Bar dataKey="prevKg" name={t('progress.weekBefore')} fill={NEUTRAL} radius={[0, 3, 3, 0]} maxBarSize={7} animationDuration={700} />
+                <Bar dataKey="curKg" name={t('progress.chosenWeek')} radius={[0, 3, 3, 0]} maxBarSize={7} animationDuration={900}>
                   {rows.map((r) => <Cell key={r.exercise_id} fill={verdictColor(c, r.verdict)} />)}
                 </Bar>
               </BarChart>
@@ -93,7 +93,7 @@ export function TrainingChart({ workouts }: { workouts: Workout[] }) {
               return (
                 <motion.li key={r.exercise_id} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.03 }}
                   className="flex items-center gap-2.5 py-1.5 text-[13px]">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in srgb, ${verdictColor(c, r.verdict)} 18%, transparent)`, color: verdictColor(c, r.verdict) }}>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[rgb(var(--line)/0.05)]" style={{ color: verdictColor(c, r.verdict) }}>
                     <Icon className="size-4" />
                   </span>
                   <span className="min-w-0 flex-1 truncate font-medium">{r.name}</span>

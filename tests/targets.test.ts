@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayOnTarget, monthSummary, onTarget, rangeOf, rangeSummary, score } from '../lib/targets';
+import { dayOnTarget, monthSummary, onTarget, rangeOf, rangeSummary, score, statusOf } from '../lib/targets';
 
 describe('score', () => {
   it('starts red at 0 and is green from 90 %', () => {
@@ -65,5 +65,15 @@ describe('rangeSummary', () => {
     expect(kcal.ok).toBe(true);
     const carbs = r.rows.find((x) => x.key === 'carbs')!;
     expect(carbs.ok).toBe(false);
+  });
+});
+
+describe('statusOf', () => {
+  it('names the state in words', () => {
+    expect(statusOf(0.5)).toBe('under');
+    expect(statusOf(0.9)).toBe('ok');
+    expect(statusOf(1.1)).toBe('ok');
+    expect(statusOf(1.2)).toBe('over');
+    expect(statusOf(1, false)).toBe('none');
   });
 });

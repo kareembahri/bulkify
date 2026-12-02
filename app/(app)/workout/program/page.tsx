@@ -32,7 +32,7 @@ export default function ProgramPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="flex items-center gap-3">
         <Link href="/workout" className="glass grid size-10 place-items-center rounded-full" aria-label={t('common.back')}>
           <ArrowLeft className="size-5 rtl:rotate-180" />

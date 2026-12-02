@@ -224,3 +224,9 @@ scripts/make-icons   re-renders the Bulkify icons (npm run icons)
 ```
 
 Tech: Next.js 15 · TypeScript · Tailwind CSS · Framer Motion · Recharts · next-intl (full RTL) · Supabase (Postgres + Auth + RLS) · Netlify.
+
+## Design
+
+Calm and professional: flat surfaces with a thin border, one brand accent (Bulkify green), neutral greys, and red/green only
+for on/off target, always with a word next to it ("On target", "Under", "Over"). Fonts: Inter and IBM Plex Sans Arabic.
+Key numbers are large with a small label above. Empty screens share one design (small grey icon, one sentence, one button).

@@ -92,7 +92,7 @@ function FoodScreen() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="flex items-center justify-between gap-3">
         <h1 className="font-display text-3xl font-semibold tracking-tight">{t('food.title')}</h1>
         <Button variant="primary" onClick={() => setMealSheet(true)}><Plus className="size-4" />{t('food.addMeal')}</Button>
@@ -100,7 +100,7 @@ function FoodScreen() {
       <DateNav date={date} onChange={(d) => router.replace(`/food?date=${d}`, { scroll: false })} />
 
       {meals.error ? <ErrorState onRetry={meals.refresh} /> : meals.loading ? <PageSkeleton /> : (
-        <div className="grid gap-4 lg:grid-cols-[1fr_1.15fr]">
+        <div className="grid gap-5 lg:grid-cols-[1fr_1.15fr]">
           <div className="space-y-4">
             <Panel edge>
               <SectionTitle action={

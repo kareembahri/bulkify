@@ -596,5 +596,10 @@
       "treadmill": "Treadmill",
       "machines": "Bike & rope"
     }
+  },
+  "status": {
+    "ok": "On target",
+    "under": "Under",
+    "over": "Over"
   }
 }
